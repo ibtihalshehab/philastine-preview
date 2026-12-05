@@ -938,3 +938,10 @@ html[dir="rtl"] .crew-col:not(:last-child)::after { content: '←'; }
 /* every news card: title takes two lines, excerpt three, so cards in a row line up */
 .card h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(2 * 1.55em); }
 .card-body > p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(3 * 1.7em); line-height: 1.7; }
+/* videos: compact title inside the dark section */
+.vlib-sec { padding-top: clamp(36px, 4.5vw, 56px); }
+.vlib-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 40px; margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid rgb(255 255 255 / .1); }
+.vlib-head .kicker { margin-bottom: 6px; }
+.vlib-head h1 { margin: 0; color: #fff; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.25; }
+.vlib-head > p { margin: 0; max-width: 460px; color: rgb(255 255 255 / .7); font-size: 16px; line-height: 1.8; }
+.vlib-head + .vtabs { margin-bottom: 30px; }
