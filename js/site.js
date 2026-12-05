@@ -108,6 +108,32 @@
     render();
   });
 
+  // video library: category tabs + numbered pages
+  $$('[data-vlib]').forEach((box) => {
+    const grid = $('[data-vgrid]', box), pager = $('[data-vpager]', box), tabs = $$('[data-vtab]', box);
+    const items = [...grid.children];
+    let cat = 'all', page = 0;
+    const per = () => { const c = parseInt(getComputedStyle(grid).getPropertyValue('--cols')) || 3; return c === 1 ? 8 : c * 3; };
+    const arrow = (dir) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${dir > 0 ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6'}"/></svg>`;
+    const render = (scroll) => {
+      const m = items.filter((c) => cat === 'all' || c.dataset.cat === cat);
+      const n = per(), pages = Math.ceil(m.length / n);
+      page = Math.min(page, pages - 1);
+      items.forEach((c) => { c.hidden = true; });
+      m.slice(page * n, page * n + n).forEach((c) => { c.hidden = false; });
+      // RTL: "next" points left
+      const nextDir = isAr ? -1 : 1;
+      pager.innerHTML = pages < 2 ? '' : `<button type="button" data-p="${page - 1}" ${page ? '' : 'disabled'} aria-label="${isAr ? 'السابق' : 'Previous'}">${arrow(-nextDir)}</button>` +
+        Array.from({ length: pages }, (_, i) => `<button type="button" data-p="${i}"${i === page ? ' aria-current="page"' : ''}>${i + 1}</button>`).join('') +
+        `<button type="button" data-p="${page + 1}" ${page < pages - 1 ? '' : 'disabled'} aria-label="${isAr ? 'التالي' : 'Next'}">${arrow(nextDir)}</button>`;
+      if (scroll) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    tabs.forEach((b) => b.addEventListener('click', () => { tabs.forEach((x) => x.setAttribute('aria-selected', x === b)); cat = b.dataset.vtab; page = 0; render(); }));
+    pager.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b || b.disabled) return; page = +b.dataset.p; render(true); });
+    let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; render(); } });
+    render();
+  });
+
   // copy link
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); const el = b.querySelector('span') || b; const t = el.textContent; el.textContent = isAr ? 'تم النسخ ✓' : 'Copied ✓'; b.classList.add('done'); setTimeout(() => { el.textContent = t; b.classList.remove('done'); }, 1800); } catch {}
