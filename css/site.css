@@ -950,3 +950,10 @@ html[dir="rtl"] .crew-col:not(:last-child)::after { content: '←'; }
 .hero-copy h1 { font-size: clamp(30px, 3.1vw, 44px); line-height: 1.35; }
 .hero-copy h1 .h1-l1 { white-space: nowrap; }
 @media (max-width: 900px) { .hero-copy h1 { font-size: clamp(24px, 6.6vw, 34px); } }
+
+/* mobile: category tabs in one row that scrolls sideways, not four stacked rows */
+@media (max-width: 620px) {
+  [data-vlib] .filters, .vtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; padding-bottom: 4px; }
+  [data-vlib] .filters::-webkit-scrollbar, .vtabs::-webkit-scrollbar { display: none; }
+  [data-vlib] .filters button, .vtabs button { flex: none; white-space: nowrap; }
+}
