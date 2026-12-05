@@ -160,6 +160,8 @@
       const on = () => { sp.hidden = false; }, off = () => { sp.hidden = true; };
       ['waiting', 'seeking', 'loadstart'].forEach((e) => vid.addEventListener(e, on));
       ['playing', 'canplay', 'pause', 'error'].forEach((e) => vid.addEventListener(e, off));
+      // low-res clips: never blow them up past 1.5× their real size (that is what makes them look blurry)
+      vid.addEventListener('loadedmetadata', () => { if (vid.videoWidth) vid.style.maxWidth = `min(${Math.round(vid.videoWidth * 1.5)}px, 100%)`; vid.style.minWidth = '0'; });
       open();
     }
   });

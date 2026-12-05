@@ -991,3 +991,27 @@ html[dir="rtl"] .crew-col:not(:last-child)::after { content: '←'; }
 .vlib-sec .vtabs { margin-bottom: 22px; }
 .vlib-sec .vtabs button { padding-block: 9px; }
 @media (min-width: 1280px) { .vtiles { --cols: 4; --gx: 22px; } .vtile-meta b { font-size: 15.5px; } }
+
+/* mobile: photo galleries in three small columns, so 18 photos are not a 4,000px scroll */
+@media (max-width: 620px) {
+  .gallery, .gallery.g-3, .gallery.g-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .gallery a { border-radius: 10px; }
+  .gallery.g-3 a:first-child { grid-column: auto; aspect-ratio: 1; }
+}
+
+@media (max-width: 620px) {
+  /* gallery: no hole in the last row, whatever the photo count (lead photo size picked by count mod 3) */
+  .gallery a.w { grid-column: auto; aspect-ratio: 1; }
+  .gallery a:first-child { grid-column: auto; grid-row: auto; aspect-ratio: 1; }
+  .gallery:not(.g-few) a:first-child:nth-last-child(3n) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .gallery:not(.g-few) a:first-child:nth-last-child(3n+1) { grid-column: span 3; aspect-ratio: 16 / 10; }
+  .gallery:not(.g-few) a:first-child:nth-last-child(3n+2) { grid-column: span 2; aspect-ratio: auto; }
+  /* steps: small round photo beside the text, not a half-screen circle per step */
+  .steps { gap: 18px; }
+  .step { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; align-items: center; text-align: start; }
+  .step-ph { grid-row: span 2; width: 92px; height: 92px; margin: 0; border-width: 3px; box-shadow: 0 0 0 2px var(--c); }
+  .step-n { top: 62px; left: auto; inset-inline-start: 62px; width: 34px; height: 34px; font-size: 13px; border-width: 3px; }
+  .step h3 { margin: 0 0 4px; font-size: 18px; align-self: end; }
+  .step p { margin: 0; font-size: 14.5px; max-width: none; align-self: start; }
+}
+@media (max-width: 620px) { .gallery { grid-auto-rows: auto; } }
