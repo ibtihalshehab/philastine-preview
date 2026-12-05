@@ -982,3 +982,12 @@ html[dir="rtl"] .crew-col:not(:last-child)::after { content: '←'; }
 .vlib-lt .vtile-meta small i::after { color: #b9c4be; }
 .vlib-lt .vtile-meta b { color: var(--ink); }
 .vlib-lt .vtile:hover .vtile-meta b { color: var(--green); }
+
+/* videos: slim header + tighter gaps so the whole first row of videos fits on the first screen */
+.ihero:has(+ .vlib-sec) .ihero-card { padding-block: clamp(26px, 3vw, 40px); }
+.ihero:has(+ .vlib-sec) h1 { font-size: clamp(28px, 2.8vw, 36px); margin-bottom: 8px; }
+.ihero:has(+ .vlib-sec) p { margin-bottom: 0; }
+.ihero + .sec-ink.vlib-sec { margin-top: 16px; padding-top: 30px; }
+.vlib-sec .vtabs { margin-bottom: 22px; }
+.vlib-sec .vtabs button { padding-block: 9px; }
+@media (min-width: 1280px) { .vtiles { --cols: 4; --gx: 22px; } .vtile-meta b { font-size: 15.5px; } }
