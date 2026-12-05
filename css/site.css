@@ -443,18 +443,23 @@ html[dir="rtl"] .cta-in::before { background: linear-gradient(-90deg, rgb(16 28 
 .cta-photos { display: none; }
 
 /* ---------- PAGE HERO ---------- */
-.phero { padding: 40px 0 clamp(40px, 6vw, 70px); background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
-.phero-card { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(26px, 5vw, 70px); align-items: center; min-height: 340px; }
-.phero-card:not(.has-img) { grid-template-columns: 1fr; min-height: 0; padding: clamp(20px, 5vw, 60px) 0 0; text-align: center; }
+.phero { padding: 16px 0 0; background: var(--bg); }
+.phero-card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-lg); color: #fff; display: flex; align-items: flex-end; }
+.phero-card.has-img { min-height: clamp(440px, 66vh, 640px); padding: clamp(28px, 5vw, 64px); }
+.phero-card.has-img::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(9 18 13 / .92) 0%, rgb(9 18 13 / .55) 42%, rgb(9 18 13 / .08) 78%); }
+.phero-card::after { content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--black) 0 33.3%, #fff 33.3% 66.6%, var(--green) 66.6%); opacity: .9; }
+.phero-card:not(.has-img) { justify-content: center; text-align: center; padding: clamp(56px, 8vw, 110px) clamp(22px, 5vw, 60px); background: var(--net-lt) 0 0 / 26px 26px, linear-gradient(160deg, #0f1a14, var(--navy) 60%, #16301f); background-blend-mode: soft-light, normal; }
 .phero-card:not(.has-img) .phero-in { max-width: 820px; margin-inline: auto; }
 .phero-card:not(.has-img) .kicker { justify-content: center; }
-.phero-in h1 { font-size: clamp(32px, 4vw, 52px); }
-.phero-in h1 small { display: block; font-size: .5em; color: var(--ink-3); }
-.phero-in .lead { margin: 0; }
-.phero-in .kicker-lt { color: var(--blue); }
-.phero-bg { order: 2; position: relative; aspect-ratio: 5 / 4; width: 100%; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); opacity: 0; transform: translateY(20px); animation: rise 1s .15s var(--ease) forwards; }
-.phero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.phero-bg { position: absolute; inset: 0; z-index: -2; }
+.phero-bg img { width: 100%; height: 100%; object-fit: cover; animation: kb 22s ease-out forwards; }
+.phero-in { max-width: 780px; position: relative; animation: rise 1s .1s var(--ease) both; }
+.phero-in h1 { font-size: clamp(34px, 4.6vw, 62px); color: #fff; margin-bottom: 16px; }
+.phero-in h1 small { display: block; font-size: .5em; color: rgb(255 255 255 / .7); }
+.phero-in .lead { margin: 0; color: rgb(255 255 255 / .86); font-size: clamp(16px, 1.3vw, 19px); }
+.phero-in .kicker-lt { color: var(--green-lt); }
 .phero .hero-cta { justify-content: center; margin-top: 24px; }
+.phero-card.has-img .hero-cta { justify-content: flex-start; }
 
 /* ---------- POST ---------- */
 .post-hero { padding: 36px 0 0; background: linear-gradient(180deg, var(--bg-2), var(--bg) 60%); }
@@ -626,7 +631,7 @@ html[lang="en"] .post-hero-in h1 { line-height: 1.18; }
   .hero-grid { min-height: 0; padding-top: 6px; }
   .hero-art { max-width: 560px; width: 100%; margin-inline: auto; }
   .prow-rev .prow-img { order: 0; }
-  .phero-bg { order: -1; }
+  .phero-card.has-img { min-height: 520px; padding: 26px 22px 30px; }
   .show-stage { aspect-ratio: 4 / 5; min-height: 0; }
   .show-bars { top: 14px; inset-inline: 16px; gap: 4px; }
   .show-caps { padding: 0 20px 92px; }
