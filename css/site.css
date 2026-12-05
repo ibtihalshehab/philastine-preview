@@ -842,3 +842,13 @@ html[dir="rtl"] .crew-col:not(:last-child)::after { content: '←'; }
   .ftr-word { margin-top: 26px; }
   .ftr-base { gap: 2px; padding: 14px 0; align-items: center; text-align: center; font-size: 12.5px; }
 }
+
+/* video page: topic sections, one row per campaign year / per home */
+.vsecs { display: grid; gap: 64px; }
+.vsec .vsec-h { margin-bottom: 8px; }
+.vrow { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; padding: 26px 0; border-top: 1px solid rgb(0 0 0 / .08); align-items: start; }
+.vrow-h b { display: block; font-size: 22px; line-height: 1.35; color: var(--navy); }
+.vrow-h small { display: block; margin-top: 4px; color: var(--ink-3); font-size: 14px; }
+.vrow-cards { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: thin; }
+.vrow-cards .vcard { flex: 0 0 clamp(210px, 21vw, 270px); scroll-snap-align: start; }
+@media (max-width: 900px) { .vrow { grid-template-columns: 1fr; gap: 14px; } .vrow-cards .vcard { flex-basis: 64%; } .vsecs { gap: 44px; } }
