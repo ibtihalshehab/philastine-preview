@@ -169,8 +169,6 @@
     $('[data-show-prev]', show).addEventListener('click', () => go(i - 1));
     $('[data-show-next]', show).addEventListener('click', () => go(i + 1));
     const pause = (v) => { show.classList.toggle('paused', v); v ? clearTimeout(timer) : restart(); };
-    show.addEventListener('mouseenter', () => pause(true));
-    show.addEventListener('mouseleave', () => pause(false));
     let x0 = null;
     $('.show-stage', show).addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
     $('.show-stage', show).addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(i + ((dx < 0) !== isAr ? 1 : -1)); });
