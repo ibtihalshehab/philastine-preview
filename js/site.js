@@ -108,6 +108,9 @@
     render();
   });
 
+  // thumbnails: mark loaded so the shimmer stops and the image fades in
+  $$('.vtile-media img').forEach((im) => { const ok = () => im.parentElement.classList.add('ok'); if (im.complete && im.naturalWidth) ok(); else { im.addEventListener('load', ok); im.addEventListener('error', ok); } });
+
   // video library: category tabs + numbered pages
   $$('[data-vlib]').forEach((box) => {
     const grid = $('[data-vgrid]', box), pager = $('[data-vpager]', box), tabs = $$('[data-vtab]', box);
@@ -150,7 +153,15 @@
     const a = e.target.closest('[data-lb-item]');
     if (a) { e.preventDefault(); items = $$('[data-lb-item]', a.closest('[data-gallery]')); idx = items.indexOf(a); show(); open(); return; }
     const v = e.target.closest('[data-video]');
-    if (v) { lb.classList.add('vid'); stage.innerHTML = `<video src="${v.dataset.video}" controls autoplay playsinline preload="metadata"></video><p>${v.dataset.title || ''}</p>`; open(); }
+    if (v) {
+      lb.classList.add('vid');
+      stage.innerHTML = `<video src="${v.dataset.video}"${v.dataset.poster ? ` poster="${v.dataset.poster}"` : ''} controls autoplay playsinline preload="metadata"></video><span class="lb-spin" aria-hidden="true"></span><p>${v.dataset.title || ''}</p>`;
+      const vid = $('video', stage), sp = $('.lb-spin', stage);
+      const on = () => { sp.hidden = false; }, off = () => { sp.hidden = true; };
+      ['waiting', 'seeking', 'loadstart'].forEach((e) => vid.addEventListener(e, on));
+      ['playing', 'canplay', 'pause', 'error'].forEach((e) => vid.addEventListener(e, off));
+      open();
+    }
   });
   $('[data-lb-close]')?.addEventListener('click', close);
   $('[data-lb-prev]')?.addEventListener('click', () => move(isAr ? 1 : -1));
