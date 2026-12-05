@@ -5,8 +5,8 @@
   "dir": "rtl",
   "start_url": "/philastine-preview/",
   "display": "standalone",
-  "background_color": "#fbf8f2",
-  "theme_color": "#0c1f16",
+  "background_color": "#ffffff",
+  "theme_color": "#0b2f52",
   "icons": [
     {
       "src": "/philastine-preview/img/logo-192.png",
