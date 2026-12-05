@@ -828,3 +828,17 @@ html[dir="rtl"] .crew-col:not(:last-child)::after { content: '←'; }
 .crew-team ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 20px; }
 @media (max-width: 1100px) { .crew { grid-template-columns: 1fr; } .crew-team ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .crew-vol { flex-direction: row; flex-wrap: wrap; align-items: center; } }
 @media (max-width: 600px) { .crew-team ul { grid-template-columns: 1fr; } }
+
+/* footer: compact on phones */
+@media (max-width: 760px) {
+  .ftr { padding-top: 52px; }
+  .ftr::before { inset-block-start: 16px; }
+  .ftr-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+  .ftr-about, .ftr-grid > div:last-child { grid-column: 1 / -1; }
+  .ftr-about p { margin: 12px 0 16px; font-size: 14.5px; }
+  .ftr h2 { margin-bottom: 10px; }
+  .ftr ul { gap: 7px; font-size: 14.5px; }
+  .ftr-contact { padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .08); }
+  .ftr-word { margin-top: 26px; }
+  .ftr-base { gap: 2px; padding: 14px 0; align-items: center; text-align: center; font-size: 12.5px; }
+}
