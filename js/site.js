@@ -82,13 +82,26 @@
     upd(r.value);
   });
 
-  // news filter
-  const fl = $('[data-filters]');
-  fl?.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    $$('button', fl).forEach((x) => x.setAttribute('aria-pressed', x === b));
-    const f = b.dataset.f;
-    $$('[data-filter-list] .post-card').forEach((c) => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
+  // filterable + paged lists (news, videos): show a page, then "show more"
+  $$('[data-paged]').forEach((list) => {
+    const box = list.closest('section') || d;
+    const step = +list.dataset.paged || 9;
+    const items = [...list.children];
+    const btn = $('[data-more]', box), fl = $('[data-filters]', box);
+    let f = 'all', n = step;
+    const render = () => {
+      const m = items.filter((c) => f === 'all' || c.dataset.cat === f);
+      items.forEach((c) => { c.hidden = true; });
+      m.forEach((c, i) => { c.hidden = i >= n; if (!c.hidden) c.classList.add('in'); });
+      if (btn) { btn.hidden = m.length <= n; $('span', btn).textContent = `${isAr ? 'عرض المزيد' : 'Show more'} (${Math.min(n, m.length)} / ${m.length})`; }
+    };
+    fl?.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      $$('button', fl).forEach((x) => x.setAttribute('aria-pressed', x === b));
+      f = b.dataset.f; n = step; render();
+    });
+    btn?.addEventListener('click', () => { n += step; render(); });
+    render();
   });
 
   // copy link
