@@ -957,3 +957,28 @@ html[dir="rtl"] .crew-col:not(:last-child)::after { content: '←'; }
   [data-vlib] .filters::-webkit-scrollbar, .vtabs::-webkit-scrollbar { display: none; }
   [data-vlib] .filters button, .vtabs button { flex: none; white-space: nowrap; }
 }
+
+/* about: journey title beside the timeline on wide screens, so no empty side and a shorter page */
+@media (min-width: 1000px) {
+  .tl-wrap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .tl-wrap > :first-child { position: sticky; top: 110px; margin-bottom: 0; }
+  .tl-wrap .timeline { max-width: none; }
+  .tl-wrap .timeline li { padding: 7px 0; }
+  .tl-wrap .timeline p { padding: 10px 20px; }
+}
+.timeline b { white-space: nowrap; font-size: 17px; letter-spacing: -.02em; }
+
+/* videos page, light version: same light header as News, tiles on white */
+.vlib-lt.vlib-sec { padding-top: clamp(30px, 4vw, 48px); }
+.vlib-lt .vtabs button { border-color: var(--line); background: #fff; color: var(--ink-2); }
+.vlib-lt .vtabs button small { background: var(--bg-2); color: var(--ink-2); }
+.vlib-lt .vtabs button:hover { border-color: var(--navy); color: var(--navy); }
+.vlib-lt .vtabs button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.vlib-lt .vtabs button[aria-selected="true"] small { background: var(--green); color: #fff; }
+.vlib-lt .vtile-media { box-shadow: 0 16px 34px -22px rgb(0 0 0 / .45); background: linear-gradient(100deg, #e7eee9 30%, #f3f7f4 50%, #e7eee9 70%) #e7eee9; background-size: 250% 100%; }
+.vlib-lt .vtile-media.ok { background: #000; }
+.vlib-lt .vtile-meta small { color: var(--ink-3, #6b7a72); }
+.vlib-lt .vtile-meta small i { color: var(--green); }
+.vlib-lt .vtile-meta small i::after { color: #b9c4be; }
+.vlib-lt .vtile-meta b { color: var(--ink); }
+.vlib-lt .vtile:hover .vtile-meta b { color: var(--green); }
