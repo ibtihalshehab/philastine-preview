@@ -153,10 +153,9 @@
     const go = (k) => {
       i = (k + slides.length) % slides.length;
       [slides, caps, ths].forEach(list => list.forEach((el, j) => el.classList.toggle('on', j === i)));
+      ths.forEach((t, j) => t.classList.toggle('done', j < i));
       caps.forEach((c, j) => { c.tabIndex = j === i ? 0 : -1; c.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
       n.textContent = String(i + 1).padStart(2, '0');
-      const th = ths[i], strip = th.parentElement;
-      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: th.offsetLeft - strip.clientWidth / 2 + th.offsetWidth / 2, behavior: 'smooth' });
       restart();
     };
     const restart = () => {
