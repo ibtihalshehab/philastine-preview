@@ -118,4 +118,31 @@
     if (e.key === 'Escape') close();
     if (!lb.classList.contains('vid')) { if (e.key === 'ArrowLeft') move(isAr ? 1 : -1); if (e.key === 'ArrowRight') move(isAr ? -1 : 1); }
   });
+
+  // hero headline: rotating phrase inside a flag-like pill
+  $$('.rot[data-words]').forEach(rot => {
+    const first = $('.rot-w', rot);
+    const words = [first.textContent, ...rot.dataset.words.split('|')];
+    const els = [first, ...words.slice(1).map(w => {
+      const s = d.createElement('span'); s.className = 'rot-w'; s.textContent = w; s.setAttribute('aria-hidden', 'true'); rot.appendChild(s); return s;
+    })];
+    let i = 0;
+    first.classList.add('is-on');
+    const fit = () => {
+      const cs = getComputedStyle(rot);
+      rot.style.width = (els[i].offsetWidth + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) + 'px';
+    };
+    const start = () => { fit(); rot.classList.add('ready'); };
+    (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(start);
+    addEventListener('resize', fit);
+    if (reduce) return;
+    setInterval(() => {
+      if (d.hidden) return;
+      const cur = els[i]; i = (i + 1) % els.length;
+      cur.classList.replace('is-on', 'is-out');
+      els[i].classList.remove('is-out'); els[i].classList.add('is-on');
+      fit();
+      setTimeout(() => cur.classList.remove('is-out'), 800);
+    }, 3400);
+  });
 })();

@@ -6,7 +6,7 @@
   "start_url": "/philastine-preview/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0b2f52",
+  "theme_color": "#0f1a14",
   "icons": [
     {
       "src": "/philastine-preview/img/logo-192.png",
