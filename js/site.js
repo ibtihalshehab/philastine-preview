@@ -1,0 +1,121 @@
+/* Philastine Relief Fund — interactions (no dependencies) */
+(() => {
+  const d = document, root = d.documentElement;
+  root.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isAr = root.lang === 'ar';
+  const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
+
+  // header
+  const hdr = $('[data-hdr]');
+  const solid = () => hdr && hdr.classList.toggle('solid', scrollY > 30);
+  solid(); addEventListener('scroll', solid, { passive: true });
+
+  // mobile menu
+  const burger = $('[data-burger]'), nav = $('[data-nav]');
+  burger?.addEventListener('click', () => {
+    const open = !nav.classList.contains('open');
+    nav.classList.toggle('open', open); hdr.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open); d.body.classList.toggle('lock', open);
+  });
+  nav?.addEventListener('click', (e) => { if (e.target.closest('a') && nav.classList.contains('open')) burger.click(); });
+
+  // counters
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const count = (el) => {
+    const end = +el.dataset.count; if (reduce || !end) { el.textContent = fmt(end); return; }
+    const t0 = performance.now(), dur = 1800;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = fmt(end * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(step); };
+    el.textContent = '0'; requestAnimationFrame(step);
+  };
+
+  // reveal + counters + chart
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add('in'); io.unobserve(el);
+    $$('[data-count]', el).forEach(count); if (el.matches('[data-count]')) count(el);
+  }), { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal, .chart, .badge-float, .steps').forEach((el) => io.observe(el));
+
+
+  // scroll progress
+  const prog = $('[data-progress]');
+  if (prog) { const up = () => { const h = root.scrollHeight - innerHeight; prog.style.setProperty('--p', h > 0 ? scrollY / h : 0); }; up(); addEventListener('scroll', up, { passive: true }); addEventListener('resize', up); }
+
+  // rails (horizontal galleries)
+  $$('[data-rail]').forEach((rail) => {
+    const box = rail.closest('section') || d;
+    const go = (dir) => { const card = rail.firstElementChild; const w = card ? card.getBoundingClientRect().width + 20 : 320; rail.scrollBy({ left: dir * w * (isAr ? -1 : 1), behavior: reduce ? 'auto' : 'smooth' }); };
+    $('[data-rail-prev]', box)?.addEventListener('click', () => go(-1));
+    $('[data-rail-next]', box)?.addEventListener('click', () => go(1));
+  });
+
+  // reels: silent preview on hover (desktop only)
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    $$('[data-preview]').forEach((b) => {
+      let v;
+      b.addEventListener('mouseenter', () => {
+        if (!v) { v = d.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = b.dataset.preview; b.prepend(v); }
+        v.play().then(() => b.classList.add('playing')).catch(() => {});
+      });
+      b.addEventListener('mouseleave', () => { if (v) { v.pause(); b.classList.toggle('playing', false); } });
+    });
+  }
+
+  // background hero video: pause when off-screen, respect reduced motion
+  $$('video[data-hero-video]').forEach((v) => {
+    if (reduce) { v.autoplay = false; v.pause(); return; }
+    new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())).observe(v);
+  });
+
+  // donation calculator
+  $$('[data-calc]').forEach((c) => {
+    const price = +c.dataset.price, r = $('[data-calc-r]', c);
+    const upd = (v) => {
+      r.value = v; $('[data-calc-n]', c).textContent = v; $('[data-calc-n2]', c).textContent = v;
+      $('[data-calc-usd]', c).textContent = '$' + fmt(v * price);
+      $$('[data-calc-p]', c).forEach((b) => b.setAttribute('aria-pressed', +b.dataset.calcP === +v));
+      r.style.setProperty('--p', ((v - r.min) / (r.max - r.min)) * 100 + '%');
+    };
+    r.addEventListener('input', () => upd(r.value));
+    $$('[data-calc-p]', c).forEach((b) => b.addEventListener('click', () => upd(b.dataset.calcP)));
+    upd(r.value);
+  });
+
+  // news filter
+  const fl = $('[data-filters]');
+  fl?.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('button', fl).forEach((x) => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f;
+    $$('[data-filter-list] .post-card').forEach((c) => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
+  });
+
+  // copy link
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); const t = b.textContent; b.textContent = isAr ? 'تم النسخ ✓' : 'Copied ✓'; setTimeout(() => (b.textContent = t), 1800); } catch {}
+  }));
+
+  // lightbox (images + video)
+  const lb = $('[data-lb]'), stage = $('[data-lb-stage]');
+  let items = [], idx = 0, lastFocus;
+  const show = () => { const a = items[idx]; stage.innerHTML = `<img src="${a.href}" alt="${a.querySelector('img')?.alt || ''}">`; };
+  const open = () => { lastFocus = d.activeElement; lb.hidden = false; d.body.classList.add('lock'); $('[data-lb-close]').focus(); };
+  const close = () => { lb.hidden = true; lb.classList.remove('vid'); stage.innerHTML = ''; d.body.classList.remove('lock'); lastFocus?.focus(); };
+  const move = (n) => { idx = (idx + n + items.length) % items.length; show(); };
+  d.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-lb-item]');
+    if (a) { e.preventDefault(); items = $$('[data-lb-item]', a.closest('[data-gallery]')); idx = items.indexOf(a); show(); open(); return; }
+    const v = e.target.closest('[data-video]');
+    if (v) { lb.classList.add('vid'); stage.innerHTML = `<video src="${v.dataset.video}" controls autoplay playsinline preload="metadata"></video><p>${v.dataset.title || ''}</p>`; open(); }
+  });
+  $('[data-lb-close]')?.addEventListener('click', close);
+  $('[data-lb-prev]')?.addEventListener('click', () => move(isAr ? 1 : -1));
+  $('[data-lb-next]')?.addEventListener('click', () => move(isAr ? -1 : 1));
+  lb?.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  d.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (!lb.classList.contains('vid')) { if (e.key === 'ArrowLeft') move(isAr ? 1 : -1); if (e.key === 'ArrowRight') move(isAr ? -1 : 1); }
+  });
+})();

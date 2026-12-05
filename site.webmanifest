@@ -1,0 +1,22 @@
+{
+  "name": "Philastine Relief Fund",
+  "short_name": "PRF",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/philastine-preview/",
+  "display": "standalone",
+  "background_color": "#fbf8f2",
+  "theme_color": "#0c1f16",
+  "icons": [
+    {
+      "src": "/philastine-preview/img/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/philastine-preview/img/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
