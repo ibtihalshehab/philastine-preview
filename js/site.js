@@ -93,7 +93,7 @@
 
   // copy link
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); const t = b.textContent; b.textContent = isAr ? 'تم النسخ ✓' : 'Copied ✓'; setTimeout(() => (b.textContent = t), 1800); } catch {}
+    try { await navigator.clipboard.writeText(b.dataset.copy); const el = b.querySelector('span') || b; const t = el.textContent; el.textContent = isAr ? 'تم النسخ ✓' : 'Copied ✓'; b.classList.add('done'); setTimeout(() => { el.textContent = t; b.classList.remove('done'); }, 1800); } catch {}
   }));
 
   // lightbox (images + video)
