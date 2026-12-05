@@ -145,4 +145,35 @@
       setTimeout(() => cur.classList.remove('is-out'), 800);
     }, 3400);
   });
+
+  // photo story viewer: crossfade + slow zoom, captions linked to their posts, autoplay with progress
+  $$('[data-show]').forEach(show => {
+    const slides = $$('.show-slide', show), caps = $$('.show-cap', show), ths = $$('.show-th', show), n = $('[data-show-n]', show);
+    const DUR = 6000; let i = 0, timer = null;
+    const go = (k) => {
+      i = (k + slides.length) % slides.length;
+      [slides, caps, ths].forEach(list => list.forEach((el, j) => el.classList.toggle('on', j === i)));
+      caps.forEach((c, j) => { c.tabIndex = j === i ? 0 : -1; c.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
+      n.textContent = String(i + 1).padStart(2, '0');
+      const th = ths[i], strip = th.parentElement;
+      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: th.offsetLeft - strip.clientWidth / 2 + th.offsetWidth / 2, behavior: 'smooth' });
+      restart();
+    };
+    const restart = () => {
+      clearTimeout(timer);
+      show.style.setProperty('--dur', DUR + 'ms');
+      ths.forEach(t => t.classList.remove('run')); void show.offsetWidth; ths[i].classList.add('run');
+      if (!reduce && !show.classList.contains('paused')) timer = setTimeout(() => go(i + 1), DUR);
+    };
+    ths.forEach((t, j) => t.addEventListener('click', () => go(j)));
+    $('[data-show-prev]', show).addEventListener('click', () => go(i - 1));
+    $('[data-show-next]', show).addEventListener('click', () => go(i + 1));
+    const pause = (v) => { show.classList.toggle('paused', v); v ? clearTimeout(timer) : restart(); };
+    show.addEventListener('mouseenter', () => pause(true));
+    show.addEventListener('mouseleave', () => pause(false));
+    let x0 = null;
+    $('.show-stage', show).addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    $('.show-stage', show).addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(i + ((dx < 0) !== isAr ? 1 : -1)); });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) restart(); else clearTimeout(timer); }, { threshold: .3 }).observe(show);
+  });
 })();
