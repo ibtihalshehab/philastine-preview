@@ -945,3 +945,8 @@ html[dir="rtl"] .crew-col:not(:last-child)::after { content: '←'; }
 .vlib-head h1 { margin: 0; color: #fff; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.25; }
 .vlib-head > p { margin: 0; max-width: 460px; color: rgb(255 255 255 / .7); font-size: 16px; line-height: 1.8; }
 .vlib-head + .vtabs { margin-bottom: 30px; }
+
+/* home headline: three short lines, first line kept whole (Ibtihal: too big, too many lines) */
+.hero-copy h1 { font-size: clamp(30px, 3.1vw, 44px); line-height: 1.35; }
+.hero-copy h1 .h1-l1 { white-space: nowrap; }
+@media (max-width: 900px) { .hero-copy h1 { font-size: clamp(24px, 6.6vw, 34px); } }
