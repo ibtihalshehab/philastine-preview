@@ -85,10 +85,14 @@
   // filterable + paged lists (news, videos): show a page, then "show more"
   $$('[data-paged]').forEach((list) => {
     const box = list.closest('section') || d;
-    const step = +list.dataset.paged || 9;
+    const base = +list.dataset.paged || 9;
+    const cols = () => Math.max(1, getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length);
+    const fit = () => { const c = cols(); return Math.ceil(base / c) * c; }; // always whole rows
+    let step = fit();
     const items = [...list.children];
     const btn = $('[data-more]', box), fl = $('[data-filters]', box);
     let f = 'all', n = step;
+    addEventListener('resize', () => { const st = fit(); if (st !== step) { n = Math.max(st, Math.ceil(n / st) * st); step = st; render(); } });
     const render = () => {
       const m = items.filter((c) => f === 'all' || c.dataset.cat === f);
       items.forEach((c) => { c.hidden = true; });
@@ -98,9 +102,9 @@
     fl?.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
       $$('button', fl).forEach((x) => x.setAttribute('aria-pressed', x === b));
-      f = b.dataset.f; n = step; render();
+      f = b.dataset.f; step = fit(); n = step; render();
     });
-    btn?.addEventListener('click', () => { n += step; render(); });
+    btn?.addEventListener('click', () => { step = fit(); n += step; render(); });
     render();
   });
 

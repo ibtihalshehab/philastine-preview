@@ -584,6 +584,21 @@ html[dir="rtl"] .ihero-sub { transform: rotate(4deg); }
 .vsec-h .ic { width: 24px; height: 24px; color: var(--blue); }
 .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 22px; }
 .vcard { border: 0; padding: 0; background: none; text-align: start; }
+.vgrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 34px 26px !important; }
+.vtag { position: absolute; top: 12px; inset-inline-start: 12px; padding: 4px 10px; border-radius: 999px; background: rgb(0 0 0 / .55); color: #fff; font-size: 12px; font-weight: 700; backdrop-filter: blur(4px); }
+.vsec-h small { font-size: .6em; color: var(--ink-3); font-weight: 600; margin-inline-start: 6px; }
+.vfeat { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 56px); width: 100%; border: 0; padding: 0; background: none; text-align: start; color: inherit; }
+.vfeat-media { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: #0b1510; box-shadow: var(--shadow); }
+.vfeat-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.vfeat:hover .vfeat-media img { transform: scale(1.04); }
+.vfeat-media .play { width: 84px; height: 84px; }
+.vfeat-media .play .ic { width: 30px; height: 30px; }
+.vfeat-body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.vfeat-body b { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.45; color: var(--black); }
+.vfeat-body small { color: var(--green); font-weight: 700; font-size: 15px; }
+.vfeat-body .btn { margin-top: 10px; }
+@media (max-width: 900px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .vfeat { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .vgrid { grid-template-columns: 1fr !important; } }
 .vthumb { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--r); overflow: hidden; background: #000; }
 .vthumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .vcard:hover .vthumb img { transform: scale(1.05); }
