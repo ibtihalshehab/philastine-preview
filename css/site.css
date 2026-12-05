@@ -800,7 +800,7 @@ html[dir="rtl"] .ihero-sub { transform: rotate(4deg); }
 @media (max-width: 760px) { .cards.n1, .cards.n2 { grid-template-columns: 1fr; } }
 
 /* about: team as a chain from leadership to the field */
-.crew { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: crew; }
+.crew { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: 18px; counter-reset: crew; }
 .crew-col { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 26px 24px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); }
 .crew-col:not(:last-child)::after { content: '→'; position: absolute; top: 34px; inset-inline-end: -16px; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff; font-size: 14px; font-weight: 700; }
 html[dir="rtl"] .crew-col:not(:last-child)::after { content: '←'; }
@@ -820,5 +820,11 @@ html[dir="rtl"] .crew-col:not(:last-child)::after { content: '←'; }
 .crew-big { font-size: clamp(48px, 5vw, 64px); font-weight: 800; line-height: 1; }
 .crew-vol p { margin: 0; font-weight: 700; font-size: 17px; line-height: 1.7; }
 .crew-vol small { color: rgb(255 255 255 / .75); font-size: 14px; line-height: 1.7; }
-@media (max-width: 1100px) { .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } .crew-col:not(:last-child)::after { display: none; } .crew-vol { grid-column: 1 / -1; } }
+@media (max-width: 1100px) { .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } .crew-col:not(:last-child)::after { display: none; } .crew-vol { grid-column: auto; } }
 @media (max-width: 600px) { .crew { grid-template-columns: 1fr; } }
+
+.crew-team .crew-h { grid-template-columns: auto 1fr; }
+.crew-team .crew-h b { grid-column: auto; margin: 0; }
+.crew-team ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 20px; }
+@media (max-width: 1100px) { .crew { grid-template-columns: 1fr; } .crew-team ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .crew-vol { flex-direction: row; flex-wrap: wrap; align-items: center; } }
+@media (max-width: 600px) { .crew-team ul { grid-template-columns: 1fr; } }
