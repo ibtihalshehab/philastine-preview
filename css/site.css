@@ -260,6 +260,47 @@ html[dir="ltr"] .proj:hover h3 .ic { transform: translateX(5px); }
 .proj-ic .ic { width: 27px; height: 27px; }
 .proj-ic.dark { background: var(--navy); color: #fff; }
 
+/* ---------- PROGRAMS: sticky media story ---------- */
+.prog { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
+.prog-list { list-style: none; margin: 0; padding: 0; }
+.prog-item { --c: var(--green); min-height: 72vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 40px; padding-inline-start: 28px; border-inline-start: 2px solid var(--line); opacity: .32; transition: opacity .6s var(--ease), border-color .6s; position: relative; }
+.prog-item:first-child { min-height: 60vh; }
+.prog-item.on { opacity: 1; border-color: var(--c); }
+.prog-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.prog-ic { width: 52px; height: 52px; border-radius: 14px; background: var(--c); color: #fff; display: grid; place-items: center; }
+.prog-ic .ic { width: 25px; height: 25px; }
+.prog-no { font-family: 'Mada', var(--font); font-size: 15px; font-weight: 800; color: var(--ink-3); letter-spacing: .08em; }
+.prog-kicker { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; color: var(--c); }
+.prog-item:nth-child(2) .prog-kicker { color: var(--ink-2); }
+.prog-item h3 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 14px; }
+.prog-item h3 a:hover { color: var(--green-d); }
+.prog-lead { font-size: 18px; color: var(--ink-2); max-width: 520px; margin-bottom: 20px; }
+.prog-facts { list-style: none; padding: 0; margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+.prog-facts li { font-size: 14.5px; font-weight: 700; color: var(--navy); background: var(--bg-2); border-radius: 999px; padding: 6px 14px; }
+.prog-item .link-more { margin-top: 18px; color: var(--c); }
+.prog-item:nth-child(2) .link-more { color: var(--navy); }
+.prog-inline { display: none; }
+.prog-media { position: sticky; top: 110px; height: calc(100vh - 150px); max-height: 760px; display: flex; align-items: center; }
+.prog-frame { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 100%; border-radius: 28px; overflow: hidden; background: var(--navy); box-shadow: 0 40px 80px -40px rgb(16 28 22 / .55); }
+.prog-m { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.04); transition: opacity .8s ease, transform 1.2s var(--ease); }
+.prog-m.on { opacity: 1; transform: none; z-index: 1; }
+.prog-m video, .prog-m img { width: 100%; height: 100%; object-fit: cover; }
+.prog-m.still.on img { animation: kb 14s ease-in-out infinite alternate; }
+@keyframes kb { from { transform: scale(1); } to { transform: scale(1.1); } }
+.prog-m figcaption { position: absolute; inset: auto 0 0; padding: 60px 26px 24px; color: #fff; font-size: 19px; font-weight: 800; background: linear-gradient(transparent, rgb(8 14 11 / .75)); }
+.prog-m figcaption span { display: block; font-family: 'Mada', var(--font); font-size: 13px; font-weight: 700; opacity: .75; letter-spacing: .08em; direction: ltr; text-align: start; }
+html[dir="rtl"] .prog-m figcaption span { text-align: end; }
+@media (max-width: 900px) {
+  .prog { grid-template-columns: 1fr; gap: 0; }
+  .prog-media { display: none; }
+  .prog-item, .prog-item:first-child { min-height: 0; opacity: 1; border: 0; padding: 0 0 56px; }
+  .prog-inline { display: block; width: 100%; aspect-ratio: 4 / 5; max-height: 70vh; border-radius: 22px; overflow: hidden; background: var(--navy); margin-bottom: 22px; }
+  .prog-inline video, .prog-inline img { width: 100%; height: 100%; object-fit: cover; }
+  .prog-item h3 { font-size: 26px; }
+  .prog-lead { font-size: 16.5px; }
+}
+.story-sec + .press-sec { padding-top: 0; }
+
 /* ---------- STEPS ---------- */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); position: relative; }
 .steps::before { content: ''; position: absolute; top: 90px; inset-inline: 17%; height: 20px; background: var(--olive) 0 50% / 44px 20px repeat-x; transform: scaleX(0); transition: transform 1.6s .3s var(--ease); z-index: 0; opacity: .9; }

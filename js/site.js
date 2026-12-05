@@ -173,4 +173,21 @@
     $('.show-stage', show).addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(i + ((dx < 0) !== isAr ? 1 : -1)); });
     new IntersectionObserver(([e]) => { if (e.isIntersecting) restart(); else clearTimeout(timer); }, { threshold: .3 }).observe(show);
   });
+
+  // programs: sticky media follows the item being read; inline videos on mobile play when visible
+  $$('[data-prog]').forEach(prog => {
+    const items = $$('.prog-item', prog), ms = $$('.prog-m', prog), wide = matchMedia('(min-width: 901px)');
+    let cur = -1;
+    const set = (i) => {
+      if (i === cur) return; cur = i;
+      items.forEach((it, j) => it.classList.toggle('on', j === i));
+      ms.forEach((m, j) => { m.classList.toggle('on', j === i); const v = $('video', m); if (!v) return; if (j === i && wide.matches && !reduce) v.play().catch(() => {}); else v.pause(); });
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(items.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach(it => io.observe(it));
+    const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause(); }), { threshold: .35 });
+    $$('.prog-inline video', prog).forEach(v => vio.observe(v));
+    // pause the pinned video when the whole section is off-screen
+    new IntersectionObserver(([e]) => { const m = ms[cur]; const v = m && $('video', m); if (!v) return; e.isIntersecting && wide.matches && !reduce ? v.play().catch(() => {}) : v.pause(); }).observe(prog);
+  });
 })();
