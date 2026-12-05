@@ -909,3 +909,32 @@ html[dir="rtl"] .crew-col:not(:last-child)::after { content: '←'; }
 .tm-pal .tm-ic { background: var(--red); color: #fff; }
 .tm-pr .tm-ic { background: var(--black); color: #fff; }
 .tm-found .tm-ic { background: var(--green-soft); color: var(--green); }
+
+/* home: latest project (Jenin) — reel + before/after */
+.story-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.story-vid { position: relative; grid-row: span 2; min-width: 0; border: 0; padding: 0; border-radius: var(--r); overflow: hidden; background: #000; cursor: pointer; }
+.story-vid img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.story-vid:hover img { transform: scale(1.05); }
+.story-vid .play { position: absolute; inset: 0; margin: auto; }
+.story-imgs .story-vid + figure { grid-row: auto; }
+.story-imgs figure { position: relative; min-width: 0; }
+.story-imgs figcaption { position: absolute; inset-inline-start: 10px; bottom: 10px; padding: 5px 11px; border-radius: 8px; background: rgb(0 0 0 / .62); color: #fff; font-size: 13px; font-weight: 700; }
+.story-copy { min-width: 0; }
+.story-copy h2 { margin: 6px 0 18px; }
+@media (max-width: 900px) { .story-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* news list: same tabs + numbered pages as the video library; short last row centred */
+[data-vlib] { scroll-margin-top: 96px; }
+.filters button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.filters button small { margin-inline-start: 4px; opacity: .6; font-size: 12.5px; }
+.cards.news-grid { --cols: 3; --gx: 28px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 44px var(--gx); }
+.cards.news-grid > .card { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols)); }
+.cards.news-grid > [hidden] { display: none; }
+@media (max-width: 900px) { .cards.news-grid { --cols: 2; --gx: 22px; } }
+@media (max-width: 620px) { .cards.news-grid { --cols: 1; gap: 28px; } }
+.vpager.lt button { border-color: var(--line); color: var(--navy); background: #fff; }
+.vpager.lt button[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.vpager.lt button:not(:disabled):not([aria-current]):hover { border-color: var(--navy); }
+/* every news card: title takes two lines, excerpt three, so cards in a row line up */
+.card h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(2 * 1.55em); }
+.card-body > p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(3 * 1.7em); line-height: 1.7; }
